@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Favorite Things Survey</title>
+  <style>
+    :root {
+      --bg:#f7fbff;
+      --card:#ffffff;
+      --accent:#2563eb;
+      --muted:#6b7280;
+      --radius:12px;
+    }
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #eef6ff);
+      display:flex;
+      min-height:100vh;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .card{
+      width:100%;
+      max-width:760px;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 10px 30px rgba(16,24,40,0.08);
+      padding:28px;
+    }
+    h1{ margin:0 0 8px; font-size:1.6rem; }
+    p.lead{ margin:0 0 18px; color:var(--muted); }
+    form {
+      display:grid;
+      gap:12px;
+    }
+    .row{ display:flex; gap:12px; }
+    .col{ flex:1; }
+    label{
+      display:block;
+      font-size:0.85rem;
+      margin-bottom:6px;
+      color:#111827;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6eef8;
+      background:#fbfdff;
+      font-size:0.95rem;
+      box-sizing:border-box;
+    }
+    textarea{ min-height:100px; resize:vertical; }
+    .choices { display:flex; gap:8px; flex-wrap:wrap; }
+    .choice {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid #e6eef8;
+      background:#fff;
+      cursor:pointer;
+      user-select:none;
+      font-size:0.9rem;
+    }
+    .small{ font-size:0.85rem; color:var(--muted); margin-top:4px; }
+    button{
+      background:var(--accent);
+      color:white;
+      border:0;
+      padding:10px 16px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 18px rgba(37,99,235,0.18);
+    }
+    .center{ text-align:center; }
+
+    /* Red highlight */
+    .invalid {
+      border-color:#dc2626 !important;
+      background:#fff7f7 !important;
+    }
+    .error-message {
+      color:#dc2626;
+      font-size:0.85rem;
+      margin-top:2px;
+      display:none;
+    }
+
+    .thanks {
+      display:none;
+      text-align:center;
+      padding:18px;
+      border-radius:10px;
+      background:linear-gradient(180deg,#f0fdf4,#ecfdf5);
+      border:1px solid #bbf7d0;
+      color:#065f46;
+      font-weight:600;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <h1>Favorite Things — Quick Survey</h1>
+    <p class="lead">Tell us a few of your favorites. All fields are required.</p>
+
+    <form id="surveyForm" action="#" method="post" novalidate>
+      <!-- Personal -->
+      <div class="row">
+        <div class="col">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required minlength="2" />
+          <div class="error-message">Please enter your name (at least 2 characters).</div>
+        </div>
+
+        <div class="col">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" placeholder="Your age" required min="1" />
+          <div class="error-message">Please enter your age.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          <div id="emailError" class="error-message">A valid email with "@" is required.</div>
+        </div>
+      </div>
+
+      <!-- Favorites -->
+      <label for="color">Favorite color</label>
+      <input id="color" name="favorite_color" type="text" placeholder="e.g. Blue, Teal" required />
+      <div class="error-message">Favorite color is required.</div>
+
+      <div class="row">
+        <div class="col">
+          <label for="food">Favorite food</label>
+          <input id="food" name="favorite_food" type="text" placeholder="e.g. Pizza" required />
+          <div class="error-message">Favorite food is required.</div>
+        </div>
+        <div class="col">
+          <label for="movie">Favorite movie</label>
+          <input id="movie" name="favorite_movie" type="text" placeholder="e.g. Spirited Away" required />
+          <div class="error-message">Favorite movie is required.</div>
+        </div>
+      </div>
+
+      <label for="hobby">Favorite hobby</label>
+      <input id="hobby" name="favorite_hobby" type="text" placeholder="e.g. Gardening" required />
+      <div class="error-message">Favorite hobby is required.</div>
+
+      <div class="row">
+        <div class="col">
+          <label for="number">Favorite number</label>
+          <input id="number" name="favorite_number" type="number" placeholder="Your lucky number" required />
+          <div class="error-message">Favorite number is required.</div>
+        </div>
+        <div class="col">
+          <label for="season">Favorite season</label>
+          <select id="season" name="favorite_season" required>
+            <option value="" disabled selected>Pick a season</option>
+            <option>Dry Season</option>
+            <option>Summer</option>
+            <option>El Nino</option>
+            <option>Impyerno</option>
+            <option>Rainy Season</option>
+            <option>Cuddle Weather</option>
+            <option>La Nina</option>
+            <option>Atlantis</option>
+          </select>
+          <div class="error-message">Please select a season.</div>
+        </div>
+      </div>
+
+      <fieldset style="border:none;padding:0;margin:0;">
+        <legend style="font-weight:600;margin-bottom:6px;">Preferred pet</legend>
+        <div class="choices" role="radiogroup" aria-labelledby="preferred-pet">
+          <label class="choice">
+            <input name="pet" type="radio" value="Dog" required /> Dog
+          </label>
+          <label class="choice">
+            <input name="pet" type="radio" value="Cat" required /> Cat
+          </label>
+          <label class="choice">
+            <input name="pet" type="radio" value="Kyle Mallari" required /> Kyle Mallari
+          </label>
+          <label class="choice">
+            <input name="pet" type="radio" value="Other" required /> Other/Not Specified
+          </label>
+          <label class="choice">
+            <input name="pet" type="radio" value="None" required /> None
+          </label>
+        </div>
+        <div class="error-message">Please select a pet preference.</div>
+      </fieldset>
+
+      <label for="comments">Any other favorites or notes</label>
+      <textarea id="comments" name="comments" placeholder="Tell us something fun!" required minlength="5"></textarea>
+      <div class="error-message">Please fill this out.</div>
+
+      <div style="display:flex;gap:12px;align-items:center;margin-top:6px;">
+        <button type="submit">Submit survey</button>
+      </div>
+    </form>
+
+    <div id="thanks" class="thanks" aria-live="polite">
+      Thanks — your responses were recorded (demo). 🎉
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('surveyForm');
+      const thanks = document.getElementById('thanks');
+      const emailInput = document.getElementById('email');
+      const emailError = document.getElementById('emailError');
+
+      document.documentElement.classList.add('js-enabled');
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        let valid = true;
+
+        // hide all error messages first
+        form.querySelectorAll('.error-message').forEach(msg => msg.style.display = 'none');
+        form.querySelectorAll('input, textarea, select').forEach(el => el.classList.remove('invalid'));
+
+        // check all required fields
+        form.querySelectorAll('[required]').forEach(el => {
+          if ((el.type === 'radio' && !form.querySelector('input[name="' + el.name + '"]:checked')) ||
+              (el.type !== 'radio' && !el.value.trim())) {
+            el.classList.add('invalid');
+            const msg = el.parentElement.querySelector('.error-message');
+            if (msg) msg.style.display = 'block';
+            valid = false;
+          }
+        });
+
+        // custom email validation
+        if (!emailInput.value.includes('@')) {
+          emailInput.classList.add('invalid');
+          emailError.style.display = 'block';
+          valid = false;
+        }
+
+        if (valid) {
+          form.style.display = 'none';
+          thanks.style.display = 'block';
+          form.reset();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
